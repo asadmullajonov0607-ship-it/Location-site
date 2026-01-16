@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Lokatsiyani yuborish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 350px;
+      width: 100%;
+    }
+    button {
+      background: #0088cc;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0077b3;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>📍 Lokatsiyani yuborish</h2>
+  <p>Tugmani bosing va ruxsat bering</p>
+  <button onclick="getLocation()">Joylashuvni yuborish</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function getLocation() {
+  if (!navigator.geolocation) {
+    document.getElementById("result").innerHTML = "Brauzer qo‘llamaydi";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+      let mapLink = `https://www.google.com/maps?q=${lat},${lon}`;
+
+      document.getElementById("result").innerHTML =
+        "<b>Latitude:</b> " + lat +
+        "<br><b>Longitude:</b> " + lon +
+        "<br><br><a href='" + mapLink + "' target='_blank'>📍 Google Mapda ochish</a>";
+    },
+    function() {
+      document.getElementById("result").innerHTML = "❌ Ruxsat berilmadi";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
